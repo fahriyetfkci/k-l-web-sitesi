@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+      body {
+        background-color: rgb(75, 4, 4);
+      }
+
+      img {
+        border-radius: 20px;
+        cursor: grab;
+        transition: transform 0.6s ease;
+      }
+
+      img:hover {
+        transform: scale(1.05);
+      }
+
+      .karistir {
+        transform: rotate(10deg);
+      }
+
+      .secildi {
+        transform: rotateY(180deg) scale(1.2);
+      }
+
+      .kartlar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 80px;
+        margin-top: 150px;
+      }
+    </style>
+  </head>
+
+  <body>
+      <h1 style="
+    color: white; 
+    text-align: center; 
+    margin-top: 80px;
+    font-family: sans-serif;
+  ">
+    Bir kart seçiniz.
+  </h1>
+
+    <div class="kartlar">
+      <img src="joker.jpg" id="joker" style="height: 400px; width: auto;">
+      <img src="queen.jpg" id="kraliçe" style="height: 400px; width: auto;">
+      <img src="king.jpg" id="kral" style="height: 400px; width: auto;">
+    </div>
+
+    <script>
+      // Kart ve URL eşleştirmesi
+      const kartlar = {
+        joker: "https://open.spotify.com/intl-tr/track/4jrv4vWQOJMiIh92KrgLom?si=f008e02265184038",
+        kraliçe: "https://open.spotify.com/intl-tr/track/6Szc2OlJPeKa8cB8QP8Y0L?si=0cfd75c857564b4e",
+        kral: "https://open.spotify.com/intl-tr/track/6JdFfMjk0t30VlEYdnyRTV?si=7b177a42d3824015"
+      };
+
+      // Her kart için tıklama olayını tanımla
+      Object.keys(kartlar).forEach(id => {
+        const kart = document.getElementById(id);
+
+        kart.addEventListener("click", function() {
+          window.alert("Seçiminizi tamamladınız.");
+
+          // Diğer kartlara hafif karıştırma animasyonu
+          document.querySelectorAll("img").forEach(img => {
+            if (img !== kart) {
+              img.classList.add("karistir");
+              setTimeout(() => img.classList.remove("karistir"), 500);
+            }
+          });
+
+          // Seçilen karta flip efekti
+          kart.classList.add("secildi");
+
+          // 1.5 saniye sonra albüm linkini yeni sekmede aç
+          setTimeout(() => {
+            window.open(kartlar[id], "_blank");
+            kart.classList.remove("secildi");
+          }, 1500);
+        });
+      });
+    </script>
+  </body>
+</html>
